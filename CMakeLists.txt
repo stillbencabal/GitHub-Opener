@@ -14,9 +14,10 @@ find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Widgets)
 find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets)
 find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Core)
 
-add_executable(test
+qt_add_executable(test # Must use qt_add_executable for android app 
   main.cpp
 )
 
 target_link_libraries(test PRIVATE Qt${QT_VERSION_MAJOR}::Widgets)
 target_link_libraries(test PRIVATE Qt${QT_VERSION_MAJOR}::Core)
+qt_finalize_executable(test) # Must use qt_add_executable for android app 
